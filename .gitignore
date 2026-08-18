@@ -1,0 +1,9 @@
+*.terraform/
+*.tfvars
+override.tf
+*_override.tf
+crash.log
+crash.*.log
+*.tfvars.json
+*.override.tf.json
+*_override.tf.json

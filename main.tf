@@ -2,6 +2,11 @@ provider "aws" {
   region = "us-east-2"
 }
 
+provider "aws" {
+  alias  = "us_east_1"
+  region = "us-east-1"
+}
+
 resource "aws_s3_bucket" "site" {
   bucket = var.site_bucket_name
 }
@@ -37,3 +42,11 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "site" {
   }
 }
 
+resource "aws_route53domains_registered_domain" "site" {
+  domain_name = "thomasdivelbiss.com"
+  auto_renew  = true
+}
+
+resource "aws_route53_zone" "site" {
+  name = "thomasdivelbiss.com"
+}
